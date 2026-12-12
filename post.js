@@ -8,8 +8,10 @@ const joinBox = document.getElementById("joinBox");
 const joinBtn = document.getElementById("joinBtn");
 const cancelBtn = document.getElementById("cancelBtn");
 const joinMsg = document.getElementById("joinMsg");
+const hostBox = document.getElementById("hostBox");
+const requestList = document.getElementById("requestList");
 
-let me = null;   
+let me = null;    
 let post = null;  
 let hyped = false; 
 let myRequestId = null; 
@@ -57,6 +59,7 @@ async function loadPost() {
     loadHype();
     loadComments();
     showJoin();
+    showHostTools();
   } catch (error) {
     postBox.innerHTML = `<p class="error">${esc(errorText(error))}</p>`;
     console.error(error);
@@ -253,7 +256,7 @@ async function deleteComment(id) {
   }
 }
 
-// Join session
+// Join a session 
 
 function showJoin() {
   if (post.USER_ID === me.ID) {
@@ -307,5 +310,83 @@ cancelBtn.addEventListener("click", async () => {
     joinMsg.textContent = errorText(error);
   }
 });
+
+// Host tools 
+
+function showHostTools() {
+  if (post.USER_ID !== me.ID) {
+    return;
+  }
+  hostBox.classList.remove("hidden");
+  loadRequests();
+}
+
+async function loadRequests() {
+  requestList.innerHTML = '<div class="spinner"></div>';
+
+  try {
+    const res = await fetch(`${API}/posts/${post.ID}/join-requests`, { method: "GET", credentials: "include" });
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.message || "Could not load the requests");
+    }
+
+    if (data.data.length === 0) {
+      requestList.innerHTML = '<p class="muted">Nobody has asked to join yet.</p>';
+      return;
+    }
+
+    requestList.innerHTML = "";
+
+    data.data.forEach(request => {
+      const row = document.createElement("div");
+      row.className = "request-row";
+      row.innerHTML = `
+        <span><strong>${esc(request.USERNAME)}</strong></span>
+        <span class="status ${esc(request.STATUS)}">${esc(request.STATUS)}</span>
+      `;
+
+      if (request.STATUS === "pending") {
+        const acceptBtn = document.createElement("button");
+        acceptBtn.textContent = "Accept";
+        acceptBtn.addEventListener("click", () => answerRequest(request.ID, "accepted"));
+
+        const declineBtn = document.createElement("button");
+        declineBtn.className = "secondary";
+        declineBtn.textContent = "Decline";
+        declineBtn.addEventListener("click", () => answerRequest(request.ID, "declined"));
+
+        row.appendChild(acceptBtn);
+        row.appendChild(declineBtn);
+      }
+
+      requestList.appendChild(row);
+    });
+  } catch (error) {
+    requestList.innerHTML = `<p class="error">${esc(errorText(error))}</p>`;
+  }
+}
+
+async function answerRequest(id, status) {
+  try {
+    const res = await fetch(`${API}/join-requests/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ status })
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      alert(data.message || "Could not answer the request");
+    }
+
+    loadRequests();
+  } catch (error) {
+    alert(errorText(error));
+  }
+}
 
 loadPost();

@@ -505,6 +505,44 @@ button:hover {
     margin-top: 10px;
 }
 
+.panel h4 {
+    margin: 18px 0 8px;
+}
+
+.request-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eeeff2;
+}
+
+.request-row span:first-child {
+    flex: 1;
+}
+
+.request-row button {
+    padding: 7px 14px;
+    font-size: 14px;
+}
+
+.status {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status.pending {
+    color: #9a5b00;
+}
+
+.status.accepted {
+    color: #1b7f45;
+}
+
+.status.declined {
+    color: #6b6b75;
+}
+
 /* Footer */
 footer {
     text-align: center;
