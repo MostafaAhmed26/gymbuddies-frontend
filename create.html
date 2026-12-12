@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New session | GymBuddies</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="logo">Gym<span>Buddies</span></a>
+  <div class="nav-links">
+    <a href="index.html#sessions">Sessions</a>
+    <a href="create.html">New session</a>
+    <a href="home.html">My account</a>
+  </div>
+</nav>
+
+<main class="page">
+  <form id="createForm" class="form-card wide" novalidate>
+    <h2>Post a session</h2>
+
+    <div class="input-group">
+      <label for="title">Title</label>
+      <input type="text" id="title" placeholder="Leg day, 5x5 squats" required />
+      <span class="error" id="titleErr"></span>
+    </div>
+
+    <div class="input-group">
+      <label for="description">What are you training?</label>
+      <textarea id="description" rows="4" required></textarea>
+      <span class="error" id="descriptionErr"></span>
+    </div>
+
+    <div class="input-group">
+      <label for="gymName">Gym</label>
+      <input type="text" id="gymName" required />
+      <span class="error" id="gymErr"></span>
+    </div>
+
+    <div class="form-row">
+      <div class="input-group">
+        <label for="sessionDate">Date and time</label>
+        <input type="datetime-local" id="sessionDate" required />
+        <span class="error" id="dateErr"></span>
+      </div>
+
+      <div class="input-group">
+        <label for="spots">Spots</label>
+        <input type="number" id="spots" min="1" max="10" value="2" required />
+        <span class="error" id="spotsErr"></span>
+      </div>
+    </div>
+
+    <button type="submit">Post session</button>
+    <span class="error" id="formErr"></span>
+  </form>
+</main>
+
+<script src="config.js"></script>
+<script src="create.js"></script>
+</body>
+</html>
