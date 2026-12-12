@@ -80,7 +80,6 @@ button.secondary:hover {
     background-color: #f2f3f5;
 }
 
-
 /* Messages */
 .placeholder {
     color: #6b6b75;
@@ -169,6 +168,19 @@ button.secondary:hover {
     font-weight: bold;
 }
 
+.home-card {
+    text-align: center;
+}
+
+.home-card button {
+    margin: 8px 4px 0;
+}
+
+.home-card .section-description {
+    color: #6b6b75;
+    margin-bottom: 20px;
+}
+
 /* Hero */
 .hero {
     background-color: white;
@@ -236,7 +248,7 @@ button.secondary:hover {
     gap: 16px;
 }
 
-/* session feed */
+/* session card */
 .session-card {
     background-color: white;
     padding: 20px;
@@ -355,6 +367,41 @@ button:hover {
     }
 }
 
+/* navbar */
+.page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+}
+
+.form-card.wide {
+    max-width: none;
+}
+
+.input-group textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cfd0d6;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    resize: vertical;
+}
+
+.input-group textarea:focus {
+    outline: none;
+    border-color: #e4572e;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-row .input-group {
+    flex: 1;
+}
+
 /* Footer */
 footer {
     text-align: center;
@@ -397,6 +444,11 @@ footer {
     .section-head {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
     }
 }
 

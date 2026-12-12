@@ -14,8 +14,9 @@
     <p id="roleText" class="section-description"></p>
 
     <button onclick="window.location.href='index.html#sessions'">Browse sessions</button>
-    <button id="logoutBtn" class="secondary" style="display:none">Log out</button>
+    <button class="secondary" onclick="window.location.href='create.html'">Post a session</button>
     <button id="themeBtn" class="secondary" style="display:none">Switch theme</button>
+    <button id="logoutBtn" class="secondary" style="display:none">Log out</button>
   </div>
 </div>
 
@@ -30,11 +31,11 @@
     try {
       const res = await fetch(`${API}/auth/me`, {
         method: "GET",
-        credentials: "include"
+        credentials: "include" 
       });
 
       if (res.status === 401) {
-        window.location.href = "login.html";
+        window.location.href = "login.html"; 
         return;
       }
 
@@ -43,7 +44,7 @@
       welcomeText.textContent = "Welcome " + data.user.USERNAME;
       roleText.textContent = data.user.EMAIL + " (" + data.user.ROLE + ")";
       logoutBtn.style.display = "inline-block";
-       themeBtn.style.display = "inline-block";
+      themeBtn.style.display = "inline-block";
     } catch (err) {
       welcomeText.textContent = "Cannot connect to server";
     }
@@ -65,12 +66,11 @@
         body: JSON.stringify({ theme: newTheme })
       });
 
-      loadTheme(); // from config.js
+      loadTheme();
     } catch (err) {
       console.error(err);
     }
   });
-
 
   loadUser();
 </script>
