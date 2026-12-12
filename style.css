@@ -501,6 +501,10 @@ button:hover {
     transform: none;
 }
 
+#joinBox p {
+    margin-top: 10px;
+}
+
 /* Footer */
 footer {
     text-align: center;

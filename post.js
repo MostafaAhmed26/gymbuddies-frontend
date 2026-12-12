@@ -4,10 +4,15 @@ const hypeBtn = document.getElementById("hypeBtn");
 const hypeText = document.getElementById("hypeText");
 const commentBox = document.getElementById("commentBox");
 const commentList = document.getElementById("commentList");
+const joinBox = document.getElementById("joinBox");
+const joinBtn = document.getElementById("joinBtn");
+const cancelBtn = document.getElementById("cancelBtn");
+const joinMsg = document.getElementById("joinMsg");
 
 let me = null;   
 let post = null;  
 let hyped = false; 
+let myRequestId = null; 
 
 function errorText(error) {
   return error instanceof TypeError
@@ -51,6 +56,7 @@ async function loadPost() {
     showPost();
     loadHype();
     loadComments();
+    showJoin();
   } catch (error) {
     postBox.innerHTML = `<p class="error">${esc(errorText(error))}</p>`;
     console.error(error);
@@ -85,7 +91,7 @@ function showPost() {
   `;
 }
 
-// Hype
+// Hype 
 
 async function loadHype() {
   try {
@@ -246,5 +252,60 @@ async function deleteComment(id) {
     alert(errorText(error));
   }
 }
+
+// Join session
+
+function showJoin() {
+  if (post.USER_ID === me.ID) {
+    return;
+  }
+  joinBox.classList.remove("hidden");
+}
+
+joinBtn.addEventListener("click", async () => {
+  try {
+    const res = await fetch(`${API}/posts/${post.ID}/join-requests`, {
+      method: "POST",
+      credentials: "include"
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      joinMsg.textContent = data.message || "Could not send the request";
+      return;
+    }
+
+    myRequestId = data.data.ID;
+    joinMsg.textContent = "Request sent. The host will accept or decline it.";
+    joinBtn.classList.add("hidden");
+    cancelBtn.classList.remove("hidden");
+  } catch (error) {
+    joinMsg.textContent = errorText(error);
+  }
+});
+
+cancelBtn.addEventListener("click", async () => {
+  try {
+    const res = await fetch(`${API}/join-requests/${myRequestId}`, {
+      method: "DELETE",
+      credentials: "include"
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      joinMsg.textContent = data.message || "Could not cancel the request";
+      return;
+    }
+
+    myRequestId = null;
+    joinMsg.textContent = "Request cancelled.";
+    cancelBtn.classList.add("hidden");
+    joinBtn.classList.remove("hidden");
+  } catch (error) {
+    joinMsg.textContent = errorText(error);
+  }
+});
 
 loadPost();
