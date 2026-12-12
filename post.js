@@ -2,6 +2,8 @@ const postBox = document.getElementById("postBox");
 const hypeRow = document.getElementById("hypeRow");
 const hypeBtn = document.getElementById("hypeBtn");
 const hypeText = document.getElementById("hypeText");
+const commentBox = document.getElementById("commentBox");
+const commentList = document.getElementById("commentList");
 
 let me = null;   
 let post = null;  
@@ -20,7 +22,7 @@ async function loadPost() {
     const meRes = await fetch(`${API}/auth/me`, { method: "GET", credentials: "include" });
 
     if (meRes.status === 401) {
-      window.location.href = "login.html";
+      window.location.href = "login.html"; 
       return;
     }
 
@@ -48,6 +50,7 @@ async function loadPost() {
     post = data.data;
     showPost();
     loadHype();
+    loadComments();
   } catch (error) {
     postBox.innerHTML = `<p class="error">${esc(errorText(error))}</p>`;
     console.error(error);
@@ -81,6 +84,8 @@ function showPost() {
     </div>
   `;
 }
+
+// Hype
 
 async function loadHype() {
   try {
@@ -143,5 +148,103 @@ hypeBtn.addEventListener("click", async () => {
     hypeText.textContent = errorText(error);
   }
 });
+
+// Comments 
+
+async function loadComments() {
+  commentBox.classList.remove("hidden");
+  commentList.innerHTML = '<div class="spinner"></div>';
+
+  try {
+    const res = await fetch(`${API}/posts/${post.ID}/comments`, { method: "GET", credentials: "include" });
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.message || "Could not load the comments");
+    }
+
+    if (data.data.length === 0) {
+      commentList.innerHTML = '<p class="muted">No comments yet.</p>';
+      return;
+    }
+
+    commentList.innerHTML = "";
+
+    data.data.forEach(comment => {
+      const item = document.createElement("div");
+      item.className = "comment";
+      item.innerHTML = `
+        <span class="avatar small">${esc(comment.USERNAME.charAt(0).toUpperCase())}</span>
+        <div class="comment-body">
+          <p><strong>${esc(comment.USERNAME)}</strong> <span class="muted">${esc(formatDate(comment.CREATED_AT))}</span></p>
+          <p>${esc(comment.BODY)}</p>
+        </div>
+      `;
+
+      if (comment.USER_ID === me.ID || me.ROLE === "admin") {
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "text-btn";
+        deleteBtn.textContent = "Delete";
+        deleteBtn.addEventListener("click", () => deleteComment(comment.ID));
+        item.appendChild(deleteBtn);
+      }
+
+      commentList.appendChild(item);
+    });
+  } catch (error) {
+    commentList.innerHTML = `<p class="error">${esc(errorText(error))}</p>`;
+  }
+}
+
+document.getElementById("commentForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const body = document.getElementById("commentBody").value.trim();
+  const commentErr = document.getElementById("commentErr");
+
+  if (body.length < 1 || body.length > 300) {
+    commentErr.innerText = "Comment must be 1-300 characters";
+    return;
+  } else commentErr.innerText = "";
+
+  try {
+    const res = await fetch(`${API}/posts/${post.ID}/comments`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ body })
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (res.ok) {
+      document.getElementById("commentBody").value = "";
+      loadComments();
+    } else {
+      commentErr.innerText = data.message || "Could not add the comment";
+    }
+  } catch (error) {
+    commentErr.innerText = errorText(error);
+  }
+});
+
+async function deleteComment(id) {
+  try {
+    const res = await fetch(`${API}/comments/${id}`, {
+      method: "DELETE",
+      credentials: "include"
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      alert(data.message || "Could not delete the comment");
+    }
+
+    loadComments();
+  } catch (error) {
+    alert(errorText(error));
+  }
+}
 
 loadPost();

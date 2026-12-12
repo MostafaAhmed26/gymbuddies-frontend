@@ -26,6 +26,20 @@
     <button id="hypeBtn" class="hype-btn">Hype</button>
     <span id="hypeText" class="muted"></span>
   </div>
+
+  <section id="commentBox" class="panel hidden">
+    <h3>Comments</h3>
+    <div id="commentList"></div>
+
+    <form id="commentForm" novalidate>
+      <div class="input-group">
+        <label for="commentBody">Add a comment</label>
+        <textarea id="commentBody" rows="2" maxlength="300"></textarea>
+        <span class="error" id="commentErr"></span>
+      </div>
+      <button type="submit">Post comment</button>
+    </form>
+  </section>
 </main>
 
 <script src="config.js"></script>
