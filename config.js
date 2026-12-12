@@ -16,3 +16,24 @@ function formatDate(value) {
     minute: '2-digit'
   });
 }
+
+async function loadTheme() {
+  try {
+    const res = await fetch(`${API}/preferences`, {
+      method: 'GET',
+      credentials: 'include'
+    });
+
+    const data = await res.json();
+
+    if (data.data.theme === 'dark') {
+      document.body.classList.add('dark');
+    } else {
+      document.body.classList.remove('dark');
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+loadTheme();

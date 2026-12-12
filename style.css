@@ -70,6 +70,17 @@ button:hover {
     border-color: #c4441e;
 }
 
+button.secondary {
+    background-color: white;
+    color: #222226;
+    border-color: #cfd0d6;
+}
+
+button.secondary:hover {
+    background-color: #f2f3f5;
+}
+
+
 /* Messages */
 .placeholder {
     color: #6b6b75;
@@ -387,4 +398,77 @@ footer {
         flex-direction: column;
         align-items: flex-start;
     }
+}
+
+/* Dark theme */
+body.dark {
+    background-color: #161618;
+    color: #e6e6ea;
+}
+
+body.dark .navbar,
+body.dark .hero,
+body.dark .form-card,
+body.dark .session-card,
+body.dark .detail-card,
+body.dark .panel,
+body.dark .user-row {
+    background-color: #212125;
+    border-color: #34343a;
+}
+
+body.dark .logo,
+body.dark .navbar .nav-links a {
+    color: #e6e6ea;
+}
+
+body.dark .muted,
+body.dark .stat-label,
+body.dark .section-description,
+body.dark .hero p,
+body.dark footer {
+    color: #a3a3ad;
+}
+
+body.dark .description {
+    color: #cfcfd6;
+}
+
+body.dark .avatar {
+    background-color: #e6e6ea;
+    color: #161618;
+}
+
+body.dark input,
+body.dark textarea {
+    background-color: #161618;
+    color: #e6e6ea;
+    border-color: #44444c;
+}
+
+body.dark button.secondary,
+body.dark .hype-btn {
+    background-color: #212125;
+    color: #e6e6ea;
+    border-color: #44444c;
+}
+
+body.dark .hype-btn.hyped {
+    background-color: #e4572e;
+    border-color: #e4572e;
+    color: white;
+}
+
+body.dark button.danger {
+    background-color: #212125;
+}
+
+body.dark footer,
+body.dark .comment,
+body.dark .request-row {
+    border-color: #34343a;
+}
+
+body.dark a {
+    color: #f08a68;
 }

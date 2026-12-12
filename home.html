@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My account | GymBuddies</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="container">
+  <div class="form-card home-card">
+    <p class="logo">Gym<span>Buddies</span></p>
+    <h2 id="welcomeText">Loading...</h2>
+    <p id="roleText" class="section-description"></p>
+
+    <button onclick="window.location.href='index.html#sessions'">Browse sessions</button>
+    <button id="logoutBtn" class="secondary" style="display:none">Log out</button>
+    <button id="themeBtn" class="secondary" style="display:none">Switch theme</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+  const welcomeText = document.getElementById("welcomeText");
+  const roleText = document.getElementById("roleText");
+  const logoutBtn = document.getElementById("logoutBtn");
+  const themeBtn = document.getElementById("themeBtn");
+
+  async function loadUser() {
+    try {
+      const res = await fetch(`${API}/auth/me`, {
+        method: "GET",
+        credentials: "include"
+      });
+
+      if (res.status === 401) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      const data = await res.json();
+      console.log(data);
+      welcomeText.textContent = "Welcome " + data.user.USERNAME;
+      roleText.textContent = data.user.EMAIL + " (" + data.user.ROLE + ")";
+      logoutBtn.style.display = "inline-block";
+       themeBtn.style.display = "inline-block";
+    } catch (err) {
+      welcomeText.textContent = "Cannot connect to server";
+    }
+  }
+
+  logoutBtn.addEventListener("click", async () => {
+    await fetch(`${API}/auth/logout`, { method: "POST", credentials: "include" });
+    window.location.href = "login.html";
+  });
+
+  themeBtn.addEventListener("click", async () => {
+    const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
+
+    try {
+      await fetch(`${API}/preferences`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ theme: newTheme })
+      });
+
+      loadTheme(); // from config.js
+    } catch (err) {
+      console.error(err);
+    }
+  });
+
+
+  loadUser();
+</script>
+</body>
+</html>
