@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GymBuddies | Find someone to train with</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">Gym<span>Buddies</span></a>
+        <div class="nav-links">
+            <a href="#sessions">Sessions</a>
+            <a href="login.html">Log in</a>
+            <a href="signup.html">Sign up</a>
+            <a href="home.html">My account</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Find someone to train with</h1>
+
+        <p>
+            Post a session at your gym, or join one that fits your week.
+        </p>
+
+        <a href="#sessions" class="hero-btn">See sessions</a>
+    </header>
+
+    <section id="sessions" class="sessions-section">
+
+        <div class="section-head">
+            <div>
+                <h2>Upcoming sessions</h2>
+                <p class="section-description">Sorted by date, soonest first.</p>
+            </div>
+            <button onclick="getPosts()">Refresh</button>
+        </div>
+
+        <div id="result" class="sessions-container"></div>
+
+    </section>
+    
+    <footer>
+        <p>&copy; 2026 GymBuddies. KH5041CMD coursework project.</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
