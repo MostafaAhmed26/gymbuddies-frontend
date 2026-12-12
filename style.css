@@ -70,6 +70,17 @@ button:hover {
     border-color: #c4441e;
 }
 
+button.secondary {
+    background-color: white;
+    color: #222226;
+    border-color: #cfd0d6;
+}
+
+button.secondary:hover {
+    background-color: #f2f3f5;
+}
+
+
 /* Messages */
 .placeholder {
     color: #6b6b75;
