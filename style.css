@@ -402,6 +402,33 @@ button:hover {
     flex: 1;
 }
 
+/* Session page */
+.back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.detail-card {
+    background-color: white;
+    padding: 26px;
+    border-radius: 8px;
+    border: 1px solid #e2e3e7;
+    margin-bottom: 16px;
+}
+
+.detail-card h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.detail-card .stats {
+    flex-wrap: wrap;
+    margin-bottom: 0;
+}
+
 /* Footer */
 footer {
     text-align: center;

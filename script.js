@@ -58,6 +58,7 @@ async function getPosts() {
                         <span class="stat-value">${esc(post.SPOTS)}</span>
                     </div>
                 </div>
+                <button onclick="openPost(${Number(post.ID)})">View session</button>
             `;
             result.appendChild(card);
         });
@@ -68,6 +69,25 @@ async function getPosts() {
             : error.message;
         result.innerHTML = `<p class="error">${esc(msg)}</p>`;
         console.error('Error fetching sessions:', error);
+    }
+}
+
+async function openPost(id) {
+    try {
+        const response = await fetch(`${API}/posts/${id}`, {
+            method: 'GET',
+            credentials: 'include'
+        });
+
+        if (response.ok) {
+            window.location.href = 'post.html';
+        } else {
+            const data = await response.json().catch(() => ({}));
+            alert(data.message || 'Could not open this session');
+        }
+    } catch (error) {
+        console.error(error);
+        alert('Cannot connect to server. Is the backend running?');
     }
 }
 
