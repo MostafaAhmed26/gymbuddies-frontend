@@ -25,6 +25,50 @@
   <div id="hypeRow" class="action-row hidden">
     <button id="hypeBtn" class="hype-btn">Hype</button>
     <span id="hypeText" class="muted"></span>
+    <button id="deletePostBtn" class="danger hidden">Delete session</button>
+  </div>
+  <p id="deleteMsg" class="error"></p>
+
+  <div id="joinBox" class="panel hidden">
+    <h3>Want to train together?</h3>
+    <button id="joinBtn">Ask to join</button>
+    <button id="cancelBtn" class="secondary hidden">Cancel my request</button>
+    <p id="joinMsg" class="muted"></p>
+  </div>
+
+  <div id="hostBox" class="panel hidden">
+    <h3>Your session</h3>
+    <button id="editToggle" class="secondary">Edit session</button>
+
+    <form id="editForm" class="hidden" novalidate>
+      <div class="input-group">
+        <label for="editTitle">Title</label>
+        <input type="text" id="editTitle" />
+      </div>
+      <div class="input-group">
+        <label for="editDescription">Description</label>
+        <textarea id="editDescription" rows="3"></textarea>
+      </div>
+      <div class="input-group">
+        <label for="editGym">Gym</label>
+        <input type="text" id="editGym" />
+      </div>
+      <div class="form-row">
+        <div class="input-group">
+          <label for="editDate">New date (leave empty to keep it)</label>
+          <input type="datetime-local" id="editDate" />
+        </div>
+        <div class="input-group">
+          <label for="editSpots">Spots</label>
+          <input type="number" id="editSpots" min="1" max="10" />
+        </div>
+      </div>
+      <button type="submit">Save changes</button>
+      <span class="error" id="editErr"></span>
+    </form>
+
+    <h4>Join requests</h4>
+    <div id="requestList"></div>
   </div>
 
   <section id="commentBox" class="panel hidden">

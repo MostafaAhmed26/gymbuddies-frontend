@@ -4,10 +4,19 @@ const hypeBtn = document.getElementById("hypeBtn");
 const hypeText = document.getElementById("hypeText");
 const commentBox = document.getElementById("commentBox");
 const commentList = document.getElementById("commentList");
+const joinBox = document.getElementById("joinBox");
+const joinBtn = document.getElementById("joinBtn");
+const cancelBtn = document.getElementById("cancelBtn");
+const joinMsg = document.getElementById("joinMsg");
+const hostBox = document.getElementById("hostBox");
+const requestList = document.getElementById("requestList");
+const editForm = document.getElementById("editForm");
+const deletePostBtn = document.getElementById("deletePostBtn");
 
-let me = null;   
+let me = null;    
 let post = null;  
 let hyped = false; 
+let myRequestId = null; 
 
 function errorText(error) {
   return error instanceof TypeError
@@ -51,6 +60,8 @@ async function loadPost() {
     showPost();
     loadHype();
     loadComments();
+    showJoin();
+    showHostTools();
   } catch (error) {
     postBox.innerHTML = `<p class="error">${esc(errorText(error))}</p>`;
     console.error(error);
@@ -85,7 +96,7 @@ function showPost() {
   `;
 }
 
-// Hype
+// Hype 
 
 async function loadHype() {
   try {
@@ -246,5 +257,215 @@ async function deleteComment(id) {
     alert(errorText(error));
   }
 }
+
+// Join a session 
+
+function showJoin() {
+  if (post.USER_ID === me.ID) {
+    return;
+  }
+  joinBox.classList.remove("hidden");
+}
+
+joinBtn.addEventListener("click", async () => {
+  try {
+    const res = await fetch(`${API}/posts/${post.ID}/join-requests`, {
+      method: "POST",
+      credentials: "include"
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      joinMsg.textContent = data.message || "Could not send the request";
+      return;
+    }
+
+    myRequestId = data.data.ID;
+    joinMsg.textContent = "Request sent. The host will accept or decline it.";
+    joinBtn.classList.add("hidden");
+    cancelBtn.classList.remove("hidden");
+  } catch (error) {
+    joinMsg.textContent = errorText(error);
+  }
+});
+
+cancelBtn.addEventListener("click", async () => {
+  try {
+    const res = await fetch(`${API}/join-requests/${myRequestId}`, {
+      method: "DELETE",
+      credentials: "include"
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      joinMsg.textContent = data.message || "Could not cancel the request";
+      return;
+    }
+
+    myRequestId = null;
+    joinMsg.textContent = "Request cancelled.";
+    cancelBtn.classList.add("hidden");
+    joinBtn.classList.remove("hidden");
+  } catch (error) {
+    joinMsg.textContent = errorText(error);
+  }
+});
+
+// Host tools 
+
+function showHostTools() {
+  if (post.USER_ID === me.ID || me.ROLE === "admin") {
+    deletePostBtn.classList.remove("hidden");
+  }
+
+  if (post.USER_ID !== me.ID) {
+    return;
+  }
+  hostBox.classList.remove("hidden");
+  loadRequests();
+}
+
+async function loadRequests() {
+  requestList.innerHTML = '<div class="spinner"></div>';
+
+  try {
+    const res = await fetch(`${API}/posts/${post.ID}/join-requests`, { method: "GET", credentials: "include" });
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.message || "Could not load the requests");
+    }
+
+    if (data.data.length === 0) {
+      requestList.innerHTML = '<p class="muted">Nobody has asked to join yet.</p>';
+      return;
+    }
+
+    requestList.innerHTML = "";
+
+    data.data.forEach(request => {
+      const row = document.createElement("div");
+      row.className = "request-row";
+      row.innerHTML = `
+        <span><strong>${esc(request.USERNAME)}</strong></span>
+        <span class="status ${esc(request.STATUS)}">${esc(request.STATUS)}</span>
+      `;
+
+      if (request.STATUS === "pending") {
+        const acceptBtn = document.createElement("button");
+        acceptBtn.textContent = "Accept";
+        acceptBtn.addEventListener("click", () => answerRequest(request.ID, "accepted"));
+
+        const declineBtn = document.createElement("button");
+        declineBtn.className = "secondary";
+        declineBtn.textContent = "Decline";
+        declineBtn.addEventListener("click", () => answerRequest(request.ID, "declined"));
+
+        row.appendChild(acceptBtn);
+        row.appendChild(declineBtn);
+      }
+
+      requestList.appendChild(row);
+    });
+  } catch (error) {
+    requestList.innerHTML = `<p class="error">${esc(errorText(error))}</p>`;
+  }
+}
+
+async function answerRequest(id, status) {
+  try {
+    const res = await fetch(`${API}/join-requests/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ status })
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      alert(data.message || "Could not answer the request");
+    }
+
+    loadRequests();
+  } catch (error) {
+    alert(errorText(error));
+  }
+}
+
+// Edit and delete the session 
+
+document.getElementById("editToggle").addEventListener("click", () => {
+  document.getElementById("editTitle").value = post.TITLE;
+  document.getElementById("editDescription").value = post.DESCRIPTION;
+  document.getElementById("editGym").value = post.GYM_NAME;
+  document.getElementById("editDate").value = "";
+  document.getElementById("editSpots").value = post.SPOTS;
+  editForm.classList.toggle("hidden");
+});
+
+editForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const editErr = document.getElementById("editErr");
+  const sessionDate = document.getElementById("editDate").value;
+
+  const changes = {
+    title: document.getElementById("editTitle").value.trim(),
+    description: document.getElementById("editDescription").value.trim(),
+    gymName: document.getElementById("editGym").value.trim(),
+    spots: Number(document.getElementById("editSpots").value)
+  };
+
+  if (sessionDate) {
+    changes.sessionDate = sessionDate;
+  }
+
+  try {
+    const res = await fetch(`${API}/posts/${post.ID}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify(changes)
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (res.ok) {
+      editErr.innerText = "";
+      editForm.classList.add("hidden");
+      loadPost(); 
+    } else {
+      editErr.innerText = data.message || "Could not save the changes";
+    }
+  } catch (error) {
+    editErr.innerText = errorText(error);
+  }
+});
+
+deletePostBtn.addEventListener("click", async () => {
+  if (!confirm("Delete this session? This also deletes its comments and requests.")) {
+    return;
+  }
+
+  try {
+    const res = await fetch(`${API}/posts/${post.ID}`, {
+      method: "DELETE",
+      credentials: "include"
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (res.ok) {
+      window.location.href = "index.html#sessions";
+    } else {
+      document.getElementById("deleteMsg").textContent = data.message || "Could not delete the session";
+    }
+  } catch (error) {
+    document.getElementById("deleteMsg").textContent = errorText(error);
+  }
+});
 
 loadPost();
