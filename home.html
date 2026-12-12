@@ -15,6 +15,7 @@
 
     <button onclick="window.location.href='index.html#sessions'">Browse sessions</button>
     <button id="logoutBtn" class="secondary" style="display:none">Log out</button>
+    <button id="themeBtn" class="secondary" style="display:none">Switch theme</button>
   </div>
 </div>
 
@@ -23,6 +24,7 @@
   const welcomeText = document.getElementById("welcomeText");
   const roleText = document.getElementById("roleText");
   const logoutBtn = document.getElementById("logoutBtn");
+  const themeBtn = document.getElementById("themeBtn");
 
   async function loadUser() {
     try {
@@ -41,6 +43,7 @@
       welcomeText.textContent = "Welcome " + data.user.USERNAME;
       roleText.textContent = data.user.EMAIL + " (" + data.user.ROLE + ")";
       logoutBtn.style.display = "inline-block";
+       themeBtn.style.display = "inline-block";
     } catch (err) {
       welcomeText.textContent = "Cannot connect to server";
     }
@@ -50,6 +53,24 @@
     await fetch(`${API}/auth/logout`, { method: "POST", credentials: "include" });
     window.location.href = "login.html";
   });
+
+  themeBtn.addEventListener("click", async () => {
+    const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
+
+    try {
+      await fetch(`${API}/preferences`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ theme: newTheme })
+      });
+
+      loadTheme(); // from config.js
+    } catch (err) {
+      console.error(err);
+    }
+  });
+
 
   loadUser();
 </script>
