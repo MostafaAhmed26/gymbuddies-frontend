@@ -559,6 +559,18 @@ button.danger:hover {
     background-color: #fdecec;
 }
 
+/* Admin members */
+.user-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: white;
+    padding: 14px 18px;
+    border: 1px solid #e2e3e7;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
 /* Footer */
 footer {
     text-align: center;

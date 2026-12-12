@@ -15,6 +15,7 @@
 
     <button onclick="window.location.href='index.html#sessions'">Browse sessions</button>
     <button class="secondary" onclick="window.location.href='create.html'">Post a session</button>
+    <button id="adminBtn" class="secondary" style="display:none" onclick="window.location.href='admin.html'">Members (admin)</button>
     <button id="themeBtn" class="secondary" style="display:none">Switch theme</button>
     <button id="logoutBtn" class="secondary" style="display:none">Log out</button>
   </div>
@@ -26,6 +27,7 @@
   const roleText = document.getElementById("roleText");
   const logoutBtn = document.getElementById("logoutBtn");
   const themeBtn = document.getElementById("themeBtn");
+  const adminBtn = document.getElementById("adminBtn");
 
   async function loadUser() {
     try {
@@ -45,6 +47,10 @@
       roleText.textContent = data.user.EMAIL + " (" + data.user.ROLE + ")";
       logoutBtn.style.display = "inline-block";
       themeBtn.style.display = "inline-block";
+
+      if (data.user.ROLE === "admin") {
+        adminBtn.style.display = "inline-block";
+      }
     } catch (err) {
       welcomeText.textContent = "Cannot connect to server";
     }
