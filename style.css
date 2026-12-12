@@ -1,0 +1,159 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f3f5;
+    color: #222226;
+    line-height: 1.5;
+}
+
+a {
+    color: #c4441e;
+}
+
+/* Logo */
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #222226;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #e4572e;
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 8%;
+    background-color: white;
+    border-bottom: 1px solid #e2e3e7;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+}
+
+.navbar .nav-links a {
+    color: #222226;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.navbar .nav-links a:hover {
+    color: #e4572e;
+}
+
+/* Buttons */
+button {
+    background-color: #e4572e;
+    color: white;
+    padding: 11px 20px;
+    border: 1px solid #e4572e;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #c4441e;
+    border-color: #c4441e;
+}
+
+/* Messages */
+.placeholder {
+    color: #6b6b75;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.error {
+    color: #c62828;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+/* Auth pages */
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.form-card {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 32px;
+    border-radius: 8px;
+    border: 1px solid #e2e3e7;
+}
+
+.form-card .logo {
+    display: block;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.form-card h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cfd0d6;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #e4572e;
+}
+
+.input-group .error {
+    display: block;
+    text-align: left;
+    font-size: 13px;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+.form-card button[type="submit"] {
+    width: 100%;
+}
+
+.switch {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.switch a {
+    font-weight: bold;
+}
