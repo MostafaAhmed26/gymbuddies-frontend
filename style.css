@@ -543,6 +543,22 @@ button:hover {
     color: #6b6b75;
 }
 
+#editForm {
+    margin-top: 16px;
+}
+
+/* Delete button */
+button.danger {
+    background-color: white;
+    color: #c62828;
+    border-color: #c62828;
+    margin-left: auto;
+}
+
+button.danger:hover {
+    background-color: #fdecec;
+}
+
 /* Footer */
 footer {
     text-align: center;
