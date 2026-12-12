@@ -1,6 +1,6 @@
 async function getPosts() {
     const result = document.getElementById('result');
-    result.innerHTML = '<p class="placeholder">Loading sessions...</p>';
+    result.innerHTML = '<div class="spinner"></div>';
 
     try {
         const response = await fetch(`${API}/posts`, {
