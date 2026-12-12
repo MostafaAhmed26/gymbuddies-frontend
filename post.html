@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session | GymBuddies</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="logo">Gym<span>Buddies</span></a>
+  <div class="nav-links">
+    <a href="index.html#sessions">Sessions</a>
+    <a href="create.html">New session</a>
+    <a href="home.html">My account</a>
+  </div>
+</nav>
+
+<main class="page">
+  <a href="index.html#sessions" class="back-link">&larr; Back to sessions</a>
+
+  <div id="postBox" class="detail-card"></div>
+
+  <div id="hypeRow" class="action-row hidden">
+    <button id="hypeBtn" class="hype-btn">Hype</button>
+    <span id="hypeText" class="muted"></span>
+  </div>
+
+  <section id="commentBox" class="panel hidden">
+    <h3>Comments</h3>
+    <div id="commentList"></div>
+
+    <form id="commentForm" novalidate>
+      <div class="input-group">
+        <label for="commentBody">Add a comment</label>
+        <textarea id="commentBody" rows="2" maxlength="300"></textarea>
+        <span class="error" id="commentErr"></span>
+      </div>
+      <button type="submit">Post comment</button>
+    </form>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="post.js"></script>
+</body>
+</html>
